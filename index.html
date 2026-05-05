@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Chấm Công</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    input, button { padding: 10px; margin: 5px; width: 80%; max-width: 300px; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<h2>HỆ THỐNG CHẤM CÔNG</h2>
+
+<input id="employee_id" placeholder="Mã nhân viên (6-8 số)">
+
+<br>
+
+<button onclick="send('checkin')">Check-in</button>
+<button onclick="send('checkout')">Check-out</button>
+
+<p id="result"></p>
+
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycbzcjSsbyhOwZuXMZZwKccZvMNmtbRrVn816HHC5eSuEixZFh6l-sdBxcVnBARZfkTXgXg/exec";
+
+function send(type) {
+  const id = document.getElementById("employee_id").value;
+
+  if (!/^\d{6,8}$/.test(id)) {
+    alert("Mã nhân viên phải 6-8 số");
+    return;
+  }
+
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      employee_id: id,
+      shift_id: "CA_SANG",
+      warehouse_id: "KHO_A",
+      type: type
+    })
+  })
+  .then(res => res.text())
+  .then(res => {
+    document.getElementById("result").innerText = res;
+  });
+}
+
+</script>
+
+</body>
+</html>

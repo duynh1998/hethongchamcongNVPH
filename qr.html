@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Tạo QR Chấm Công</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 40px; }
+    select, button { padding: 10px; margin: 10px; width: 200px; }
+    #qr { margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<h2>TẠO QR CHẤM CÔNG</h2>
+
+<select id="shift">
+  <option value="CA_SANG">Ca sáng</option>
+  <option value="CA_CHIEU">Ca chiều</option>
+</select>
+
+<br>
+
+<select id="warehouse">
+  <option value="KHO_A">Kho A</option>
+  <option value="KHO_B">Kho B</option>
+</select>
+
+<br>
+
+<button onclick="generate()">Tạo QR</button>
+
+<div id="qr"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<script>
+
+function generate() {
+  const shift = document.getElementById("shift").value;
+  const warehouse = document.getElementById("warehouse").value;
+
+  const url = `chamcong.html?shift=${shift}&warehouse=${warehouse}`;
+
+  document.getElementById("qr").innerHTML = "";
+
+  QRCode.toCanvas(document.createElement("canvas"), url, function (err, canvas) {
+    document.getElementById("qr").appendChild(canvas);
+  });
+}
+
+</script>
+
+</body>
+</html>
